@@ -1,0 +1,9 @@
+Vendored from the local OvSGTR tree used for closed-set / CTF experiments.
+
+Upstream: https://github.com/gpt4vision/OvSGTR
+Needed here for:
+  - pip install -e third_party/OvSGTR/GroundingDINO
+  - repo-root `util/` (GroundingDINO matcher imports util.box_ops)
+  - config/GroundingDINO_SwinT_OGC_full.py
+
+Build artifacts, wandb, logs, and pretrained .pth weights are not copied.
