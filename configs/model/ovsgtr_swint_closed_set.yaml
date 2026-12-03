@@ -1,0 +1,23 @@
+name: ovsgtr
+modelname: groundingdino
+backbone: swin_T_224_1k
+text_encoder_type: bert-base-uncased
+
+hidden_dim: 256
+num_queries: 900
+num_feature_levels: 4
+enc_layers: 6
+dec_layers: 6
+nheads: 8
+two_stage_type: standard
+
+use_text_labels: true
+do_sgg: true
+sgg_mode: full
+num_rln_cat: 51
+num_rln_queries: 1
+detections_per_img: 100
+num_select: 300
+nms_iou_threshold: 0.5
+focal_loss_for_edges: false
+

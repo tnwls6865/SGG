@@ -1,0 +1,15 @@
+name: vg150
+dataset_file: vg
+image_set_eval: test
+use_test_set: true
+vg_roidb_key: split_GLIPunseen
+num_workers: 8
+
+files:
+  image_dir: ${paths.visual_genome_dir}/VG_100K
+  roidb_file: ${paths.visual_genome_dir}/stanford_filtered/VG-SGG.h5
+  dict_file: ${paths.visual_genome_dir}/stanford_filtered/VG-SGG-dicts.json
+  image_file: ${paths.visual_genome_dir}/stanford_filtered/image_data.json
+  frequency_bias: ${paths.rln_freq_bias}
+  zeroshot_triplet: ${paths.zeroshot_triplet}
+
