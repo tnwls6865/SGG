@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.o
+*.a
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Large data
+/data/
+*.h5
+*.hdf5
+
+# Model weights and experiment outputs
+checkpoints/
+outputs/
+logs/
+wandb/
+runs/
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+nohup.out
+*.log
+
+# Local editor copies (not part of the runtime)
+.cursor/reference/
+
+# Third-party build artifacts (source in third_party/OvSGTR is tracked)
+third_party/OvSGTR/GroundingDINO/build/
+third_party/OvSGTR/GroundingDINO/groundingdino.egg-info/
+third_party/OvSGTR/GroundingDINO/weights/*.pth
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+core
