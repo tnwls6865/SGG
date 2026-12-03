@@ -1,0 +1,39 @@
+name: closed_set
+image_set: train
+batch_size: 4
+num_workers: ${dataset.num_workers}
+seed: 42
+device: ${eval.device}
+load_official_checkpoint_for_smoke: true
+pretrain_checkpoint: ${paths.groundingdino_swint_pretrained}
+resume: null
+
+lr: 1.0e-5
+lr_backbone: 1.0e-5
+lr_rln_mult: 10.0
+weight_decay: 1.0e-4
+epochs: 6
+lr_drop: 5
+clip_max_norm: 0.1
+param_dict_type: default
+output_dir: ${paths.output_dir}/reprod_vg_swint_full_train
+max_steps: 2
+log_every: 1
+checkpoint_name: checkpoint_smoke.pth
+sanity_num_images: 2
+sanity_max_steps: 4
+sanity_checkpoint_name: checkpoint_sanity.pth
+save_every_epochs: 1
+train_log_name: train_log.jsonl
+eval_after_each_epoch: false
+epoch_eval_max_images: null
+
+rln_ctf_enabled: false
+rln_ctf_group_map_path: ${paths.output_dir}/tda_v2_phaseI/sibling_diagnostic/predicate_groups.json
+rln_ctf_sibling_map_path: ${paths.output_dir}/tda_v2_phaseI/sibling_diagnostic/predicate_siblings.json
+rln_ctf_group_loss_coef: 0.0
+rln_ctf_sibling_loss_coef: 0.02
+rln_ctf_sibling_mass: 0.10
+rln_ctf_sibling_topk: 2
+rln_ctf_sibling_min_score: 0.35
+

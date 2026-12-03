@@ -1,0 +1,67 @@
+name: official_swint_closed_set
+checkpoint: ${paths.official_checkpoint}
+output_dir: ${paths.output_dir}/phase0_official_swint_full_eval
+amp: false
+device: cuda
+batch_size: 1
+max_images: null
+print_every: 100
+use_official_postprocessor: false
+use_official_metric: false
+checkpoint_glob: null
+
+tda_enabled: false
+tda_preset: off
+tda_obj_enabled: false
+tda_obj_pos_alpha: 0.0
+tda_obj_neg_alpha: 0.001
+tda_obj_neg_beta: 5.0
+tda_obj_neg_entropy_lower: 0.5
+tda_obj_neg_entropy_upper: 0.9
+tda_obj_score_threshold: 0.3
+tda_rln_enabled: false
+tda_rln_pos_alpha: 0.01
+tda_rln_pos_beta: 3.0
+tda_rln_neg_alpha: 0.005
+tda_rln_neg_beta: 3.0
+tda_rln_neg_entropy_lower: 0.2
+tda_rln_neg_entropy_upper: 0.35
+tda_rln_score_threshold: 0.1
+tda_rln_conf_weight: true
+tda_rln_conf_gamma: 1.0
+tda_rln_conf_weight_pos: false
+tda_rln_conf_weight_neg: true
+tda_rln_neg_clamp: true
+tda_rln_neg_clamp_value: 0.25
+tda_tde_adaptive_enabled: false
+tda_tde_counterfactual_type: mean
+tda_tde_lambda_max: 0.05
+tda_tde_delta_clamp: 0.08
+tda_tde_entropy_low: 0.45
+tda_tde_entropy_high: 0.85
+tda_tde_margin_low: 0.01
+tda_tde_margin_high: 0.08
+tda_tde_sensitivity_low: 0.03
+tda_tde_sensitivity_high: 0.25
+tda_tde_disagree_bonus: 0.25
+tda_tde_predicate_mask: head_safe
+
+expected_readme:
+  r_at_20: 26.97
+  r_at_50: 35.82
+  r_at_100: 41.38
+
+expected_local_baseline:
+  r_at_20: 26.97
+  r_at_50: 35.84
+  r_at_100: 41.38
+
+original_overrides:
+  dn_scalar: 100
+  embed_init_tgt: true
+  dn_label_coef: 1.0
+  dn_bbox_coef: 1.0
+  use_ema: false
+  use_test_set: true
+  rln_freq_bias: ${paths.rln_freq_bias}
+
