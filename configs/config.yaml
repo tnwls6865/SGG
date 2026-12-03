@@ -1,0 +1,12 @@
+defaults:
+  - paths: default
+  - dataset: vg150
+  - model: ovsgtr_swint_closed_set
+  - eval: official_swint_closed_set
+  - train: closed_set
+  - _self_
+
+project:
+  name: ovsgtr_reprod
+  phase: phase_2_1
+

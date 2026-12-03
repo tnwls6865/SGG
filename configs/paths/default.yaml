@@ -1,0 +1,13 @@
+root: ${hydra:runtime.cwd}
+data_dir: ${paths.root}/data
+visual_genome_dir: ${paths.data_dir}/visual_genome
+checkpoint_dir: ${paths.root}/checkpoints
+official_checkpoint: ${paths.checkpoint_dir}/official/vg-swint-full.pth
+output_dir: ${paths.root}/outputs
+reference_repo: ${paths.root}/third_party/OvSGTR
+official_config: ${paths.reference_repo}/config/GroundingDINO_SwinT_OGC_full.py
+groundingdino_repo: ${paths.reference_repo}/GroundingDINO
+groundingdino_swint_pretrained: ${paths.groundingdino_repo}/weights/groundingdino_swint_ogc.pth
+groundingdino_swinb_pretrained: ${paths.groundingdino_repo}/weights/groundingdino_swinb_cogcoor.pth
+rln_freq_bias: ${paths.visual_genome_dir}/vg_stats.pt
+zeroshot_triplet: ${paths.visual_genome_dir}/zeroshot_triplet.pytorch
